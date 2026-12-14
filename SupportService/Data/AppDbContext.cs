@@ -15,9 +15,71 @@ public class AppDbContext : DbContext
     public DbSet<Ticket> Tickets => Set<Ticket>();
     public DbSet<Comment> Comments => Set<Comment>();
 
+    public DbSet<SummaryOutboxMessage> SummaryOutbox =>
+       Set<SummaryOutboxMessage>();
+
+    public DbSet<SummarySnapshot> SummarySnapshots =>
+       Set<SummarySnapshot>();
+
+    public DbSet<SummaryProcessedEvent> SummaryProcessedEvents =>
+       Set<SummaryProcessedEvent>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema("fyodor_kartashov");
+    modelBuilder.Entity<SummarySnapshot>(entity =>
+    {
+            entity.ToTable("summary_snapshot");
+
+            entity.HasKey(x => x.Id);
+
+            entity.Property(x => x.Id)
+            .ValueGeneratedNever();
+
+            entity.Property(x => x.Json)
+            .HasColumnType("text")
+            .IsRequired();
+
+            entity.Property(x => x.UpdatedAtUtc)
+            .IsRequired();
+
+            entity.Property(x => x.Version)
+            .IsRequired();
+    });
+
+    modelBuilder.Entity<SummaryProcessedEvent>(entity =>
+    {
+            entity.ToTable("summary_processed_events");
+
+            entity.HasKey(x => x.EventId);
+
+            entity.Property(x => x.EventType)
+            .HasMaxLength(100)
+            .IsRequired();
+
+            entity.Property(x => x.ProcessedAtUtc)
+            .IsRequired();
+    });
+
+    modelBuilder.Entity<SummaryOutboxMessage>(entity =>
+    {
+            entity.ToTable("summary_outbox");
+
+            entity.HasKey(x => x.EventId);
+
+            entity.Property(x => x.EventType)
+            .HasMaxLength(100)
+            .IsRequired();
+
+            entity.Property(x => x.OccurredAtUtc)
+            .IsRequired();
+
+            entity.HasIndex(x => new
+            {
+            x.PublishedAtUtc,
+            x.OccurredAtUtc
+            });
+    });
 
         modelBuilder.Entity<User>(entity =>
         {

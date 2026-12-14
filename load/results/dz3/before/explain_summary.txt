@@ -1,0 +1,41 @@
+                                                                                QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Incremental Sort  (cost=1.38..19997.37 rows=150000 width=280) (actual time=0.180..230.440 rows=150000 loops=1)
+   Sort Key: t."Id", t."CategoryId", c0."Id"
+   Presorted Key: t."Id"
+   Full-sort Groups: 4546  Sort Method: quicksort  Average Memory: 35kB  Peak Memory: 35kB
+   Buffers: shared hit=12344
+   ->  Merge Left Join  (cost=1.04..15933.65 rows=150000 width=280) (actual time=0.055..174.457 rows=150000 loops=1)
+         Merge Cond: (t."Id" = c0."TicketId")
+         Buffers: shared hit=12344
+         ->  Nested Loop  (cost=0.45..3443.60 rows=50000 width=151) (actual time=0.024..24.567 rows=50000 loops=1)
+               Buffers: shared hit=1041
+               ->  Index Scan using "PK_tickets" on tickets t  (cost=0.29..2192.29 rows=50000 width=117) (actual time=0.011..8.820 rows=50000 loops=1)
+                     Buffers: shared hit=1021
+               ->  Memoize  (cost=0.16..0.18 rows=1 width=34) (actual time=0.000..0.000 rows=1 loops=50000)
+                     Cache Key: t."CategoryId"
+                     Cache Mode: logical
+                     Hits: 49990  Misses: 10  Evictions: 0  Overflows: 0  Memory Usage: 2kB
+                     Buffers: shared hit=20
+                     ->  Index Scan using "PK_categories" on categories c  (cost=0.15..0.17 rows=1 width=34) (actual time=0.001..0.001 rows=1 loops=10)
+                           Index Cond: ("Id" = t."CategoryId")
+                           Buffers: shared hit=20
+         ->  Materialize  (cost=0.58..10490.05 rows=150000 width=129) (actual time=0.028..118.352 rows=150000 loops=1)
+               Buffers: shared hit=11303
+               ->  Nested Loop  (cost=0.58..10115.05 rows=150000 width=129) (actual time=0.024..73.461 rows=150000 loops=1)
+                     Buffers: shared hit=11303
+                     ->  Index Scan using "IX_comments_TicketId" on comments c0  (cost=0.29..5469.30 rows=150000 width=78) (actual time=0.010..22.487 rows=150000 loops=1)
+                           Buffers: shared hit=2303
+                     ->  Memoize  (cost=0.29..0.31 rows=1 width=51) (actual time=0.000..0.000 rows=1 loops=150000)
+                           Cache Key: c0."UserId"
+                           Cache Mode: logical
+                           Hits: 147000  Misses: 3000  Evictions: 0  Overflows: 0  Memory Usage: 450kB
+                           Buffers: shared hit=9000
+                           ->  Index Scan using "PK_users" on users u  (cost=0.28..0.30 rows=1 width=51) (actual time=0.001..0.001 rows=1 loops=3000)
+                                 Index Cond: ("Id" = c0."UserId")
+                                 Buffers: shared hit=9000
+ Planning:
+   Buffers: shared hit=289
+ Planning Time: 2.066 ms
+ Execution Time: 235.138 ms
+(38 rows)

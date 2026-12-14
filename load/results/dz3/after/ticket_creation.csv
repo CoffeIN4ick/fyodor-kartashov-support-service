@@ -1,0 +1,2 @@
+"Operation","StatusCode","Response_ms","VisibleResult_ms","AfterResponseDelay_ms","PollCount","SummaryUpdated","TotalTickets_Before","TotalTickets_After","OpenTickets_Before","OpenTickets_After"
+"POST /api/tickets","201","56,9","2581,08","2524,18","23","True","50005","50006","4556","4557"

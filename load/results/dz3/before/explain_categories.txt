@@ -1,0 +1,25 @@
+                                                                      QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using "PK_categories" on categories c  (cost=0.15..1346982.15 rows=1310 width=38) (actual time=105.970..117.294 rows=10 loops=1)
+   Buffers: shared hit=8853
+   SubPlan 1
+     ->  Aggregate  (cost=1028.19..1028.20 rows=1 width=4) (actual time=1.335..1.335 rows=1 loops=10)
+           Buffers: shared hit=8851
+           ->  Bitmap Heap Scan on tickets t  (cost=58.92..1016.92 rows=4508 width=0) (actual time=0.238..1.179 rows=4500 loops=10)
+                 Recheck Cond: (c."Id" = "CategoryId")
+                 Filter: (("Status")::text <> 'closed'::text)
+                 Rows Removed by Filter: 500
+                 Heap Blocks: exact=8801
+                 Buffers: shared hit=8851
+                 ->  Bitmap Index Scan on "IX_tickets_CategoryId"  (cost=0.00..57.79 rows=5000 width=0) (actual time=0.163..0.163 rows=5000 loops=10)
+                       Index Cond: ("CategoryId" = c."Id")
+                       Buffers: shared hit=50
+ Planning:
+   Buffers: shared hit=120
+ Planning Time: 0.990 ms
+ JIT:
+   Functions: 12
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 0.850 ms, Inlining 57.880 ms, Optimization 23.874 ms, Emission 22.143 ms, Total 104.747 ms
+ Execution Time: 145.865 ms
+(22 rows)

@@ -1,0 +1,2 @@
+"Operation","StatusCode","Total_ms","DB_Queries","DB_Time_ms","SummaryVersion","SummaryUpdatedAt"
+"GET /api/summary","200","4,53","1","1.149","16","2026-12-13T20:13:10.8375190Z"

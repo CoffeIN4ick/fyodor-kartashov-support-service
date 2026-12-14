@@ -11,5 +11,25 @@ services:
     volumes:
       - fyodor_kartashov_pgdata:/var/lib/postgresql/data
 
+  rabbitmq:
+    image: rabbitmq:4.4.1-management
+    container_name: fyodor_kartashov_rabbitmq
+    hostname: support-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: support
+      RABBITMQ_DEFAULT_PASS: support_dev_password
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
 volumes:
   fyodor_kartashov_pgdata:
+  rabbitmq_data:
