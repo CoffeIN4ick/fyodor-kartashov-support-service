@@ -1,0 +1,52 @@
+                                                                                   QUERY PLAN                                                                                    
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Incremental Sort  (cost=1.87..24778.59 rows=150000 width=285) (actual time=0.380..332.758 rows=150000 loops=1)
+   Sort Key: t."Id", t."CategoryId"
+   Presorted Key: t."Id"
+   Full-sort Groups: 4546  Sort Method: quicksort  Average Memory: 35kB  Peak Memory: 35kB
+   Buffers: shared hit=21045 read=298
+   ->  Merge Left Join  (cost=1.44..20714.87 rows=150000 width=285) (actual time=0.128..275.521 rows=150000 loops=1)
+         Merge Cond: (t."Id" = cm."TicketId")
+         Buffers: shared hit=21045 read=298
+         ->  Nested Loop  (cost=0.43..3411.59 rows=50000 width=151) (actual time=0.049..30.064 rows=50000 loops=1)
+               Buffers: shared hit=1041
+               ->  Index Scan using "PK_tickets" on tickets t  (cost=0.29..2221.29 rows=50000 width=117) (actual time=0.026..12.367 rows=50000 loops=1)
+                     Buffers: shared hit=1021
+               ->  Memoize  (cost=0.15..0.16 rows=1 width=34) (actual time=0.000..0.000 rows=1 loops=50000)
+                     Cache Key: t."CategoryId"
+                     Cache Mode: logical
+                     Hits: 49990  Misses: 10  Evictions: 0  Overflows: 0  Memory Usage: 2kB
+                     Buffers: shared hit=20
+                     ->  Index Scan using "PK_categories" on categories c  (cost=0.14..0.15 rows=1 width=34) (actual time=0.002..0.002 rows=1 loops=10)
+                           Index Cond: ("Id" = t."CategoryId")
+                           Buffers: shared hit=20
+         ->  Materialize  (cost=1.00..15303.60 rows=150000 width=134) (actual time=0.076..205.202 rows=150000 loops=1)
+               Buffers: shared hit=20004 read=298
+               ->  Nested Loop Left Join  (cost=1.00..14928.60 rows=150000 width=134) (actual time=0.069..154.218 rows=150000 loops=1)
+                     Buffers: shared hit=20004 read=298
+                     ->  Nested Loop  (cost=0.71..10114.58 rows=150000 width=83) (actual time=0.040..92.452 rows=150000 loops=1)
+                           Buffers: shared hit=11004 read=298
+                           ->  Index Scan using "IX_comments_TicketId" on comments cm  (cost=0.42..5469.42 rows=150000 width=78) (actual time=0.015..32.555 rows=150000 loops=1)
+                                 Buffers: shared hit=2004 read=298
+                           ->  Memoize  (cost=0.29..0.31 rows=1 width=5) (actual time=0.000..0.000 rows=1 loops=150000)
+                                 Cache Key: cm."UserId"
+                                 Cache Mode: logical
+                                 Hits: 147000  Misses: 3000  Evictions: 0  Overflows: 0  Memory Usage: 308kB
+                                 Buffers: shared hit=9000
+                                 ->  Index Scan using "PK_users" on users u_1  (cost=0.28..0.30 rows=1 width=5) (actual time=0.001..0.001 rows=1 loops=3000)
+                                       Index Cond: ("Id" = cm."UserId")
+                                       Buffers: shared hit=9000
+                     ->  Memoize  (cost=0.29..0.36 rows=1 width=51) (actual time=0.000..0.000 rows=1 loops=150000)
+                           Cache Key: u_1."Id"
+                           Cache Mode: logical
+                           Hits: 147000  Misses: 3000  Evictions: 0  Overflows: 0  Memory Usage: 450kB
+                           Buffers: shared hit=9000
+                           ->  Index Scan using "PK_users" on users u  (cost=0.28..0.35 rows=1 width=51) (actual time=0.001..0.001 rows=1 loops=3000)
+                                 Index Cond: ("Id" = u_1."Id")
+                                 Buffers: shared hit=9000
+ Planning:
+   Buffers: shared hit=305 read=5
+ Planning Time: 2.697 ms
+ Execution Time: 338.184 ms
+(48 rows)
+

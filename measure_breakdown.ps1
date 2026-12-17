@@ -64,7 +64,7 @@ function Measure-Breakdown {
         $totalMs = $sw.Elapsed.TotalMilliseconds
 
         $dbText =
-            [string]$response.Headers["X-Db-Time-Ms"]
+            [string](@($response.Headers["X-Db-Time-Ms"])[0])
 
         $dbMs =
             [double]::Parse(
@@ -73,7 +73,7 @@ function Measure-Breakdown {
             )
 
         $queryCount =
-            [int]$response.Headers["X-Db-Queries"]
+            [int](@($response.Headers["X-Db-Queries"])[0])
 
         $appMs = $totalMs - $dbMs
 

@@ -1,0 +1,177 @@
+{
+    "metrics": {
+        "data_sent": {
+            "count": 42470370,
+            "rate": 1408155.1379149617
+        },
+        "http_req_sending": {
+            "max": 39.3958,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.008077648580927268,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_blocked": {
+            "avg": 0.026483685167291705,
+            "min": 0,
+            "med": 0,
+            "max": 41.4784,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_duration": {
+            "avg": 368.6902607163329,
+            "min": 0,
+            "med": 1.5936,
+            "max": 2893.5167,
+            "p(90)": 1592.1317,
+            "p(95)": 1909.4336
+        },
+        "http_req_failed": {
+            "passes": 904,
+            "fails": 60157,
+            "value": 0.014804867263883657
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 0,
+            "med": 1.6007,
+            "max": 2893.5167,
+            "p(90)": 1598.2863,
+            "p(95)": 1916.4127199999994,
+            "avg": 374.23069650414755
+        },
+        "http_req_waiting": {
+            "avg": 368.64895143544936,
+            "min": 0,
+            "med": 1.5845,
+            "max": 2893.5167,
+            "p(90)": 1591.8975,
+            "p(95)": 1909.4336
+        },
+        "http_req_failed{load:true}": {
+            "passes": 904,
+            "fails": 60155,
+            "thresholds": {
+                "rate<0.01": true
+            },
+            "value": 0.014805352200330827
+        },
+        "iteration_duration": {
+            "p(95)": 1909.4530699999998,
+            "avg": 368.8325405738722,
+            "min": 0,
+            "med": 1.6101,
+            "max": 2893.5167,
+            "p(90)": 1592.1737400000009
+        },
+        "http_req_duration{load:true}": {
+            "p(95)": 1909.4530699999998,
+            "avg": 368.7005728410227,
+            "min": 0,
+            "med": 1.5936,
+            "max": 2893.5167,
+            "p(90)": 1592.13232,
+            "thresholds": {
+                "p(95)<500": true
+            }
+        },
+        "iterations": {
+            "count": 61059,
+            "rate": 2024.4830587995734
+        },
+        "dropped_iterations": {
+            "count": 381,
+            "rate": 12.632503732498689
+        },
+        "vus": {
+            "value": 3,
+            "min": 0,
+            "max": 4137
+        },
+        "http_reqs": {
+            "count": 61061,
+            "rate": 2024.5493711551246
+        },
+        "http_req_connecting": {
+            "avg": 0.021457057696401962,
+            "min": 0,
+            "med": 0,
+            "max": 4.2477,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        },
+        "data_received": {
+            "count": 103358499,
+            "rate": 3426972.767461843
+        },
+        "vus_max": {
+            "value": 4333,
+            "min": 4096,
+            "max": 4333
+        },
+        "checks": {
+            "passes": 60157,
+            "fails": 904,
+            "value": 0.9851951327361164
+        },
+        "http_req_receiving": {
+            "avg": 0.03323163230212425,
+            "min": 0,
+            "med": 0,
+            "max": 10.3941,
+            "p(90)": 0,
+            "p(95)": 0.3104
+        }
+    },
+    "setup_data": {
+        "demoCookie": "fyodor_kartashov_auth=CfDJ8Lb8om48oblKsOUfxY89B2svahEQGdx9GUbL-j-c0TruTGMch3GDRQnUSk99nlf0Oyk03yh0NR7DZ5tJpmEB7qXjIxGMtb9VDn4KC8BGtdHjYL2yaWtD8pi_xPqATPAhsACDwDMf0pIu0JznRxsCtrsO3j3ouu75ZznPM5e1Szdp7kCsF1fKqGYulogGRKeKNaThRMIX93wmYhDzOTHab_CyfLAlehysbhizZhx8H7lZ9ma33zAXIYQ0qgiZg9DZ4k5Pa4gAUECAga0X3KQqEW1diqrYRxNIUWZIgJPTCegAoEcRgRA2dP8s7Q_D7KiC3JiXhZJq_hrUCgo0i4RR8KZKqIg7fE9cLNlCjYOwzrbjH_xJBvAWu0jjPR3BsLZx7sN8HhYtrbg4OHO8Ltig0yt24UvFyik3QSEqmNkK3rp43Voi6PWvcr9pUmeyLX-V7AnrNtDZRAOHRstVoYHXG0Vb3MIq_7ymnXmjbVSR4keKKLjT5mbT4wulsiDcmCczqsmAjSKixE6saHaO73Gj4Aonz4tEK-cXglCQgajr2kTK",
+        "employeeCookie": "fyodor_kartashov_auth=CfDJ8Lb8om48oblKsOUfxY89B2sL7Z8Dm2M23AZ2RhIra0IiON5Ykn-UT4CqLEJIB7VQbhuZoZMc32fvwva_ZJOQiTmuSAylWUUpWKZe8ygV6zWfS4p4laOweUl5AH41oXZq61fTjAktY-PpocqBIliKkFOu-h40rLmu4sAaWKAomeoxJ-iQolh-a8fot4iEzyixwDCY239cIn-9WZVUMPHHF9vcblnrmpvqIkLXCPstC40ErtVsq9h1RKbqB305qilrVYbCFrkWvjaYrOlDpisohLme7wrUTojTx_IkXJOa3vXp_F_htZkYcXWclvLb8ZtRxFs-pzRZh16g0Xssk26Q-IdQPQXRE7H4Gg6QkmHWK-jGAi-v4_cUvtb0Z-IB0wO11LDo2_2yHJ0NlzEd1wgRSma6jdZyv9p8AANi369M8GQvIu3jLZKy-4hOJAAAdbaIFDtj4SruZk4zXRtpsimeWCYlSvFIf8sZRNqHf8Ap127swmmtZOe6oXy505gnuMLJO8i0XwchEXpbnVfyD9uSSzs"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                "groups": {},
+                "checks": {
+                    "login demo = 200": {
+                        "fails": 0,
+                        "name": "login demo = 200",
+                        "path": "::setup::login demo = 200",
+                        "id": "2ac788b5f4b7338fe0ff55ac90e6b73e",
+                        "passes": 1
+                    },
+                    "login employee = 200": {
+                        "fails": 0,
+                        "name": "login employee = 200",
+                        "path": "::setup::login employee = 200",
+                        "id": "63aa68f213bb7c504de200c857358ec0",
+                        "passes": 1
+                    }
+                }
+            }
+        },
+        "checks": {
+            "GET /api/summary = 200": {
+                "path": "::GET /api/summary = 200",
+                "id": "95b046a520abc63c5056313a3bd6ea43",
+                "passes": 60155,
+                "fails": 904,
+                "name": "GET /api/summary = 200"
+            }
+        }
+    }
+}

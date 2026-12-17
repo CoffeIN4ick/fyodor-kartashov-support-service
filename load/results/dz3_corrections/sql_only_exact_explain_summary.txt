@@ -1,0 +1,35 @@
+                                                                                      QUERY PLAN                                                                                      
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=57358.50..57358.51 rows=1 width=4) (actual time=836.698..836.817 rows=1 loops=1)
+   Buffers: shared hit=650913
+   ->  Hash Join  (cost=1.23..57316.83 rows=16667 width=0) (actual time=10.993..835.120 rows=9699 loops=1)
+         Hash Cond: (t."CategoryId" = c."Id")
+         Join Filter: ((date_part('epoch'::text, (COALESCE((SubPlan 1), CURRENT_TIMESTAMP) - t."CreatedAt")) / '60'::double precision) > (c."ReactionTimeMinutes")::double precision)
+         Rows Removed by Join Filter: 40301
+         Buffers: shared hit=650913
+         ->  Seq Scan on tickets t  (cost=0.00..1412.00 rows=50000 width=16) (actual time=0.306..62.381 rows=50000 loops=1)
+               Buffers: shared hit=912
+         ->  Hash  (cost=1.10..1.10 rows=10 width=8) (actual time=0.133..0.135 rows=10 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 9kB
+               Buffers: shared hit=1
+               ->  Seq Scan on categories c  (cost=0.00..1.10 rows=10 width=8) (actual time=0.083..0.085 rows=10 loops=1)
+                     Buffers: shared hit=1
+         SubPlan 1
+           ->  Aggregate  (cost=33.42..33.43 rows=1 width=8) (actual time=0.013..0.013 rows=1 loops=50000)
+                 Buffers: shared hit=650000
+                 ->  Nested Loop  (cost=0.70..33.42 rows=1 width=8) (actual time=0.010..0.013 rows=1 loops=50000)
+                       Buffers: shared hit=650000
+                       ->  Index Scan using "IX_comments_TicketId" on comments c0  (cost=0.42..8.47 rows=3 width=12) (actual time=0.007..0.007 rows=3 loops=50000)
+                             Index Cond: ("TicketId" = t."Id")
+                             Buffers: shared hit=200000
+                       ->  Index Scan using "PK_users" on users u  (cost=0.28..8.30 rows=1 width=4) (actual time=0.002..0.002 rows=0 loops=150000)
+                             Index Cond: ("Id" = c0."UserId")
+                             Filter: "IsEmployee"
+                             Rows Removed by Filter: 1
+                             Buffers: shared hit=450000
+ Planning:
+   Buffers: shared hit=381
+ Planning Time: 27.851 ms
+ Execution Time: 838.851 ms
+(31 rows)
+

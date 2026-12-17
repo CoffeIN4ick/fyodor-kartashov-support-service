@@ -1,0 +1,156 @@
+
+         /\      Grafana   /тА╛тА╛/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   тА╛тА╛\ 
+  /          \   |   (  |  (тА╛)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: .\load\load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1280 max VUs, 1m0s max duration (incl. graceful stop):
+              * load: 256.00 iterations/s for 30s (maxVUs: 512-1280, exec: mixedScenario, gracefulStop: 30s)
+
+
+running (0m01.0s), 0060/0512 VUs, 155 complete and 0 interrupted iterations
+load   [   3% ] 0060/0512 VUs  00.8s/30s  256.00 iters/s
+
+running (0m02.0s), 0102/0512 VUs, 369 complete and 0 interrupted iterations
+load   [   6% ] 0102/0512 VUs  01.8s/30s  256.00 iters/s
+
+running (0m03.0s), 0050/0512 VUs, 677 complete and 0 interrupted iterations
+load   [   9% ] 0050/0512 VUs  02.8s/30s  256.00 iters/s
+
+running (0m04.0s), 0004/0512 VUs, 979 complete and 0 interrupted iterations
+load   [  13% ] 0004/0512 VUs  03.8s/30s  256.00 iters/s
+
+running (0m05.0s), 0001/0512 VUs, 1238 complete and 0 interrupted iterations
+load   [  16% ] 0001/0512 VUs  04.8s/30s  256.00 iters/s
+
+running (0m06.0s), 0004/0512 VUs, 1491 complete and 0 interrupted iterations
+load   [  19% ] 0004/0512 VUs  05.8s/30s  256.00 iters/s
+
+running (0m07.0s), 0002/0512 VUs, 1749 complete and 0 interrupted iterations
+load   [  23% ] 0002/0512 VUs  06.8s/30s  256.00 iters/s
+
+running (0m08.0s), 0002/0512 VUs, 2005 complete and 0 interrupted iterations
+load   [  26% ] 0002/0512 VUs  07.8s/30s  256.00 iters/s
+
+running (0m09.0s), 0003/0512 VUs, 2260 complete and 0 interrupted iterations
+load   [  29% ] 0003/0512 VUs  08.8s/30s  256.00 iters/s
+
+running (0m10.0s), 0005/0512 VUs, 2514 complete and 0 interrupted iterations
+load   [  33% ] 0005/0512 VUs  09.8s/30s  256.00 iters/s
+
+running (0m11.0s), 0004/0512 VUs, 2771 complete and 0 interrupted iterations
+load   [  36% ] 0004/0512 VUs  10.8s/30s  256.00 iters/s
+
+running (0m12.0s), 0002/0512 VUs, 3029 complete and 0 interrupted iterations
+load   [  39% ] 0002/0512 VUs  11.8s/30s  256.00 iters/s
+
+running (0m13.0s), 0006/0512 VUs, 3281 complete and 0 interrupted iterations
+load   [  43% ] 0006/0512 VUs  12.8s/30s  256.00 iters/s
+
+running (0m14.0s), 0003/0512 VUs, 3540 complete and 0 interrupted iterations
+load   [  46% ] 0003/0512 VUs  13.8s/30s  256.00 iters/s
+
+running (0m15.0s), 0002/0512 VUs, 3797 complete and 0 interrupted iterations
+load   [  49% ] 0002/0512 VUs  14.8s/30s  256.00 iters/s
+
+running (0m16.0s), 0002/0512 VUs, 4053 complete and 0 interrupted iterations
+load   [  53% ] 0002/0512 VUs  15.8s/30s  256.00 iters/s
+
+running (0m17.0s), 0003/0512 VUs, 4308 complete and 0 interrupted iterations
+load   [  56% ] 0003/0512 VUs  16.8s/30s  256.00 iters/s
+
+running (0m18.0s), 0003/0512 VUs, 4564 complete and 0 interrupted iterations
+load   [  59% ] 0003/0512 VUs  17.8s/30s  256.00 iters/s
+
+running (0m19.0s), 0001/0512 VUs, 4822 complete and 0 interrupted iterations
+load   [  63% ] 0001/0512 VUs  18.8s/30s  256.00 iters/s
+
+running (0m20.0s), 0000/0512 VUs, 5079 complete and 0 interrupted iterations
+load   [  66% ] 0000/0512 VUs  19.8s/30s  256.00 iters/s
+
+running (0m21.0s), 0001/0512 VUs, 5334 complete and 0 interrupted iterations
+load   [  69% ] 0001/0512 VUs  20.8s/30s  256.00 iters/s
+
+running (0m22.0s), 0002/0512 VUs, 5589 complete and 0 interrupted iterations
+load   [  73% ] 0002/0512 VUs  21.8s/30s  256.00 iters/s
+
+running (0m23.0s), 0004/0512 VUs, 5843 complete and 0 interrupted iterations
+load   [  76% ] 0004/0512 VUs  22.8s/30s  256.00 iters/s
+
+running (0m24.0s), 0002/0512 VUs, 6101 complete and 0 interrupted iterations
+load   [  79% ] 0002/0512 VUs  23.8s/30s  256.00 iters/s
+
+running (0m25.0s), 0001/0512 VUs, 6358 complete and 0 interrupted iterations
+load   [  83% ] 0001/0512 VUs  24.8s/30s  256.00 iters/s
+
+running (0m26.0s), 0003/0512 VUs, 6612 complete and 0 interrupted iterations
+load   [  86% ] 0003/0512 VUs  25.8s/30s  256.00 iters/s
+
+running (0m27.0s), 0003/0512 VUs, 6868 complete and 0 interrupted iterations
+load   [  89% ] 0003/0512 VUs  26.8s/30s  256.00 iters/s
+
+running (0m28.0s), 0004/0512 VUs, 7123 complete and 0 interrupted iterations
+load   [  93% ] 0004/0512 VUs  27.8s/30s  256.00 iters/s
+
+running (0m29.0s), 0001/0512 VUs, 7382 complete and 0 interrupted iterations
+load   [  96% ] 0001/0512 VUs  28.8s/30s  256.00 iters/s
+
+running (0m30.0s), 0006/0512 VUs, 7633 complete and 0 interrupted iterations
+load   [  99% ] 0006/0512 VUs  29.8s/30s  256.00 iters/s
+
+
+  тЦИ THRESHOLDS 
+
+    http_req_duration{load:true}
+    тЬУ 'p(95)<500' p(95)=32.56ms
+
+    http_req_failed{load:true}
+    тЬУ 'rate<0.01' rate=0.00%
+
+
+  тЦИ TOTAL RESULTS 
+
+    checks_total.......: 7683    254.649224/s
+    checks_succeeded...: 100.00% 7683 out of 7683
+    checks_failed......: 0.00%   0 out of 7683
+
+    тЬУ login demo = 200
+    тЬУ login employee = 200
+    тЬУ GET /api/me = 200
+    тЬУ GET /api/tickets = 200
+    тЬУ GET /api/tickets/{id} = 200
+    тЬУ GET /api/summary = 200
+    тЬУ PUT status = 200
+    тЬУ GET /api/categories = 200
+    тЬУ POST /api/tickets = 201
+    тЬУ POST comment = 201
+
+    HTTP
+    http_req_duration..............: avg=36.99ms min=0s med=5.08ms max=2.11s p(90)=27.88ms p(95)=32.56ms
+      { expected_response:true }...: avg=36.99ms min=0s med=5.08ms max=2.11s p(90)=27.88ms p(95)=32.56ms
+      { load:true }................: avg=36.98ms min=0s med=5.08ms max=2.11s p(90)=27.87ms p(95)=32.56ms
+    http_req_failed................: 0.00%  0 out of 7683
+      { load:true }................: 0.00%  0 out of 7681
+    http_reqs......................: 7683   254.649224/s
+
+    EXECUTION
+    iteration_duration.............: avg=37.11ms min=0s med=5.28ms max=2.11s p(90)=27.94ms p(95)=32.71ms
+    iterations.....................: 7681   254.582935/s
+    vus............................: 6      min=0         max=102
+    vus_max........................: 512    min=512       max=512
+
+    NETWORK
+    data_received..................: 21 MB  687 kB/s
+    data_sent......................: 5.7 MB 189 kB/s
+
+
+
+
+running (0m30.2s), 0000/0512 VUs, 7681 complete and 0 interrupted iterations
+load тЬУ [ 100% ] 0000/0512 VUs  30s  256.00 iters/s

@@ -1,0 +1,40 @@
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM fyodor_kartashov.users AS u)
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:15212
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Projects\fyodor_kartashov_support_before\SupportService
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@__request_Username_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."FullName", u."IsEmployee", u."PasswordHash", u."Username"
+      FROM fyodor_kartashov.users AS u
+      WHERE u."Username" = @__request_Username_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (48ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT c."Id", c."Name", c."ReactionTimeMinutes", (
+          SELECT count(*)::int
+          FROM fyodor_kartashov.tickets AS t
+          WHERE c."Id" = t."CategoryId" AND t."Status" <> 'closed') AS "OpenTickets"
+      FROM fyodor_kartashov.categories AS c
+      ORDER BY c."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."CategoryId", t."ClosedAt", t."CreatedAt", t."Description", t."Status", t."Title", t."UserId", c."Id", c."Name", c."ReactionTimeMinutes", s."Id", s."CreatedAt", s."Text", s."TicketId", s."UserId", s."Id0", s."FullName", s."IsEmployee", s."PasswordHash", s."Username"
+      FROM fyodor_kartashov.tickets AS t
+      INNER JOIN fyodor_kartashov.categories AS c ON t."CategoryId" = c."Id"
+      LEFT JOIN (
+          SELECT c0."Id", c0."CreatedAt", c0."Text", c0."TicketId", c0."UserId", u."Id" AS "Id0", u."FullName", u."IsEmployee", u."PasswordHash", u."Username"
+          FROM fyodor_kartashov.comments AS c0
+          INNER JOIN fyodor_kartashov.users AS u ON c0."UserId" = u."Id"
+      ) AS s ON t."Id" = s."TicketId"
+      ORDER BY t."Id", c."Id", s."Id"
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...

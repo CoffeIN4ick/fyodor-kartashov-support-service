@@ -1,0 +1,9 @@
+SET
+   entity   | records |             checksum             
+------------+---------+----------------------------------
+ categories |      10 | a1335931e64469bd3b357761258fa01e
+ users      |    3000 | c812273d7b6ef48fbe1cd9272696000f
+ tickets    |   50000 | 11b0097071caa3578d9416030adb89ef
+ comments   |  150000 | 6a024d8d96f73459c7df81827b2eb8ba
+(4 rows)
+

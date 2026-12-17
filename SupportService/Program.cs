@@ -529,12 +529,22 @@ app.MapPost("/api/tickets", async (
 
     db.Tickets.Add(ticket);
 
-    db.SummaryOutbox.Add(new SummaryOutboxMessage
+    var outboxMessage = new SummaryOutboxMessage
     {
         EventType = "ticket.created"
-    });
+    };
+
+    db.SummaryOutbox.Add(outboxMessage);
 
     await db.SaveChangesAsync();
+
+    if (app.Configuration.GetValue<bool>("Summary:TraceTicketEvents"))
+    {
+        app.Logger.LogInformation(
+            "Ticket created: TicketId={TicketId}; EventId={EventId}",
+            ticket.Id,
+            outboxMessage.EventId);
+    }
 
     return Results.Created(
         $"/api/tickets/{ticket.Id}",

@@ -1,0 +1,14 @@
+                                                      QUERY PLAN                                                      
+----------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=1912.00..1912.15 rows=10 width=12) (actual time=24.740..24.742 rows=10 loops=1)
+   Group Key: "CategoryId"
+   Batches: 1  Memory Usage: 24kB
+   Buffers: shared hit=912
+   ->  Seq Scan on tickets t  (cost=0.00..1412.00 rows=50000 width=10) (actual time=0.032..10.208 rows=50000 loops=1)
+         Buffers: shared hit=912
+ Planning:
+   Buffers: shared hit=91
+ Planning Time: 1.065 ms
+ Execution Time: 24.948 ms
+(10 rows)
+

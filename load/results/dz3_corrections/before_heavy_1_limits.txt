@@ -1,0 +1,15 @@
+=== Windows host ===
+CPU=AMD Ryzen 5 7535HS with Radeon Graphics        
+Cores=6
+LogicalProcessors=12
+RAMBytes=24915406848
+=== Docker resources ===
+CPUs=12 MemoryBytes=12120109056
+=== Container limits ===
+/fyodor_kartashov_postgres | NanoCPUs=0 | Memory=0 | MemorySwap=0 | CpuQuota=0 | CpuPeriod=0 | CpusetCpus=
+/fyodor_kartashov_rabbitmq | NanoCPUs=0 | Memory=0 | MemorySwap=0 | CpuQuota=0 | CpuPeriod=0 | CpusetCpus=
+=== PostgreSQL settings ===
+effective_cache_size|524288|8kB
+max_connections|100|
+shared_buffers|16384|8kB
+work_mem|4096|kB

@@ -1,0 +1,157 @@
+
+         /\      Grafana   /тА╛тА╛/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   тА╛тА╛\ 
+  /          \   |   (  |  (тА╛)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: .\load\load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 160 max VUs, 1m0s max duration (incl. graceful stop):
+              * load: 32.00 iterations/s for 30s (maxVUs: 64-160, exec: mixedScenario, gracefulStop: 30s)
+
+
+running (0m01.0s), 004/064 VUs, 18 complete and 0 interrupted iterations
+load   [   2% ] 004/064 VUs  00.7s/30s  32.00 iters/s
+
+running (0m02.0s), 023/064 VUs, 31 complete and 0 interrupted iterations
+load   [   6% ] 023/064 VUs  01.7s/30s  32.00 iters/s
+
+running (0m03.0s), 034/064 VUs, 52 complete and 0 interrupted iterations
+load   [   9% ] 034/064 VUs  02.7s/30s  32.00 iters/s
+
+running (0m04.0s), 020/064 VUs, 98 complete and 0 interrupted iterations
+load   [  12% ] 020/064 VUs  03.7s/30s  32.00 iters/s
+
+running (0m05.0s), 005/064 VUs, 145 complete and 0 interrupted iterations
+load   [  16% ] 005/064 VUs  04.7s/30s  32.00 iters/s
+
+running (0m06.0s), 007/064 VUs, 175 complete and 0 interrupted iterations
+load   [  19% ] 007/064 VUs  05.7s/30s  32.00 iters/s
+
+running (0m07.0s), 022/064 VUs, 192 complete and 0 interrupted iterations
+load   [  22% ] 022/064 VUs  06.7s/30s  32.00 iters/s
+
+running (0m08.0s), 010/064 VUs, 236 complete and 0 interrupted iterations
+load   [  26% ] 010/064 VUs  07.7s/30s  32.00 iters/s
+
+running (0m09.0s), 017/064 VUs, 261 complete and 0 interrupted iterations
+load   [  29% ] 017/064 VUs  08.7s/30s  32.00 iters/s
+
+running (0m10.0s), 007/064 VUs, 303 complete and 0 interrupted iterations
+load   [  32% ] 007/064 VUs  09.7s/30s  32.00 iters/s
+
+running (0m11.0s), 016/064 VUs, 326 complete and 0 interrupted iterations
+load   [  36% ] 016/064 VUs  10.7s/30s  32.00 iters/s
+
+running (0m12.0s), 018/064 VUs, 357 complete and 0 interrupted iterations
+load   [  39% ] 018/064 VUs  11.7s/30s  32.00 iters/s
+
+running (0m13.0s), 009/064 VUs, 397 complete and 0 interrupted iterations
+load   [  42% ] 009/064 VUs  12.7s/30s  32.00 iters/s
+
+running (0m14.0s), 011/064 VUs, 427 complete and 0 interrupted iterations
+load   [  46% ] 011/064 VUs  13.7s/30s  32.00 iters/s
+
+running (0m15.0s), 008/064 VUs, 462 complete and 0 interrupted iterations
+load   [  49% ] 008/064 VUs  14.7s/30s  32.00 iters/s
+
+running (0m16.0s), 025/064 VUs, 477 complete and 0 interrupted iterations
+load   [  52% ] 025/064 VUs  15.7s/30s  32.00 iters/s
+
+running (0m17.0s), 014/064 VUs, 520 complete and 0 interrupted iterations
+load   [  56% ] 014/064 VUs  16.7s/30s  32.00 iters/s
+
+running (0m18.0s), 023/064 VUs, 543 complete and 0 interrupted iterations
+load   [  59% ] 023/064 VUs  17.7s/30s  32.00 iters/s
+
+running (0m19.0s), 015/064 VUs, 583 complete and 0 interrupted iterations
+load   [  62% ] 015/064 VUs  18.7s/30s  32.00 iters/s
+
+running (0m20.0s), 034/064 VUs, 596 complete and 0 interrupted iterations
+load   [  66% ] 034/064 VUs  19.7s/30s  32.00 iters/s
+
+running (0m21.0s), 029/064 VUs, 633 complete and 0 interrupted iterations
+load   [  69% ] 029/064 VUs  20.7s/30s  32.00 iters/s
+
+running (0m22.0s), 034/064 VUs, 660 complete and 0 interrupted iterations
+load   [  72% ] 034/064 VUs  21.7s/30s  32.00 iters/s
+
+running (0m23.0s), 004/064 VUs, 722 complete and 0 interrupted iterations
+load   [  76% ] 004/064 VUs  22.7s/30s  32.00 iters/s
+
+running (0m24.0s), 006/064 VUs, 752 complete and 0 interrupted iterations
+load   [  79% ] 006/064 VUs  23.7s/30s  32.00 iters/s
+
+running (0m25.0s), 007/064 VUs, 783 complete and 0 interrupted iterations
+load   [  82% ] 007/064 VUs  24.7s/30s  32.00 iters/s
+
+running (0m26.0s), 006/064 VUs, 816 complete and 0 interrupted iterations
+load   [  86% ] 006/064 VUs  25.7s/30s  32.00 iters/s
+
+running (0m27.0s), 001/064 VUs, 853 complete and 0 interrupted iterations
+load   [  89% ] 001/064 VUs  26.7s/30s  32.00 iters/s
+
+running (0m28.0s), 001/064 VUs, 885 complete and 0 interrupted iterations
+load   [  92% ] 001/064 VUs  27.7s/30s  32.00 iters/s
+
+running (0m29.0s), 002/064 VUs, 916 complete and 0 interrupted iterations
+load   [  96% ] 002/064 VUs  28.7s/30s  32.00 iters/s
+
+running (0m30.0s), 003/064 VUs, 947 complete and 0 interrupted iterations
+load   [  99% ] 003/064 VUs  29.7s/30s  32.00 iters/s
+
+
+  тЦИ THRESHOLDS 
+
+    http_req_duration{load:true}
+    тЬЧ 'p(95)<500' p(95)=2.08s
+
+    http_req_failed{load:true}
+    тЬУ 'rate<0.01' rate=0.00%
+
+
+  тЦИ TOTAL RESULTS 
+
+    checks_total.......: 963     31.496533/s
+    checks_succeeded...: 100.00% 963 out of 963
+    checks_failed......: 0.00%   0 out of 963
+
+    тЬУ login demo = 200
+    тЬУ login employee = 200
+    тЬУ GET /api/me = 200
+    тЬУ GET /api/tickets = 200
+    тЬУ PUT status = 200
+    тЬУ GET /api/tickets/{id} = 200
+    тЬУ POST /api/tickets = 201
+    тЬУ GET /api/categories = 200
+    тЬУ POST comment = 201
+    тЬУ GET /api/summary = 200
+
+    HTTP
+    http_req_duration..............: avg=443.62ms min=0s med=55.67ms max=13.55s p(90)=1.08s p(95)=2.08s
+      { expected_response:true }...: avg=443.62ms min=0s med=55.67ms max=13.55s p(90)=1.08s p(95)=2.08s
+      { load:true }................: avg=444.25ms min=0s med=55.67ms max=13.55s p(90)=1.08s p(95)=2.08s
+    http_req_failed................: 0.00%  0 out of 963
+      { load:true }................: 0.00%  0 out of 961
+    http_reqs......................: 963    31.496533/s
+
+    EXECUTION
+    iteration_duration.............: avg=446.21ms min=0s med=57.38ms max=13.55s p(90)=1.08s p(95)=2.08s
+    iterations.....................: 961    31.43112/s
+    vus............................: 3      min=1        max=34
+    vus_max........................: 64     min=64       max=64
+
+    NETWORK
+    data_received..................: 2.6 MB 84 kB/s
+    data_sent......................: 711 kB 23 kB/s
+
+
+
+
+running (0m30.6s), 000/064 VUs, 961 complete and 0 interrupted iterations
+load тЬУ [ 100% ] 000/064 VUs  30s  32.00 iters/s
+time="2026-12-17T09:57:48+03:00" level=error msg="thresholds on metrics 'http_req_duration{load:true}' have been crossed"

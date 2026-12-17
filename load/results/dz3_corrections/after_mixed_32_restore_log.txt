@@ -1,0 +1,44 @@
+**********************
+Начало расшифровки PowerShell
+Время начала: 20261217101022
+Имя пользователя: DESKTOP-K3NLA2S\Fyodor
+Пользователь, от имени которого выполняется запуск: DESKTOP-K3NLA2S\Fyodor
+Имя конфигурации: 
+Компьютер: DESKTOP-K3NLA2S (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe
+Идентификатор процесса: 925632
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Расшифровка начата, выходной файл — C:\Projects\fyodor_kartashov_support\load\results\dz3_corrections\after_mixed_32_restore_log.txt
+Scenario: after_mixed_32
+
+Algorithm : SHA256
+Hash      : BF2F03A8D6B7568B007004EFC13E40E777CD831E35F6248DB0952B8BA25AC354
+Path      : C:\Projects\support_backups\dz3_reference.dump
+
+Successfully copied 2.65MB (transferred 2.65MB) to fyodor_kartashov_postgres:/tmp/dz3_reference.dump
+
+Restore exit code: 0
+VACUUM
+SET
+   entity   | records |             checksum
+------------+---------+----------------------------------
+ categories |      10 | a1335931e64469bd3b357761258fa01e
+ users      |    3000 | c812273d7b6ef48fbe1cd9272696000f
+ tickets    |   50000 | 11b0097071caa3578d9416030adb89ef
+ comments   |  150000 | 6a024d8d96f73459c7df81827b2eb8ba
+(4 rows)
+
+PASS: Reference and restored data are identical
+**********************
+Завершение расшифровки PowerShell
+Время окончания: 20261217101025
+**********************

@@ -1,0 +1,39 @@
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM fyodor_kartashov.users AS u)
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:15212
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Projects\fyodor_kartashov_support\SupportService
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@__request_Username_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."FullName", u."IsEmployee", u."PasswordHash", u."Username"
+      FROM fyodor_kartashov.users AS u
+      WHERE u."Username" = @__request_Username_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT c."Id", c."Name", c."ReactionTimeMinutes"
+      FROM fyodor_kartashov.categories AS c
+      ORDER BY c."Id"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT t."CategoryId", count(*)::int AS "TotalTickets", count(*) FILTER (WHERE t."Status" <> 'closed')::int AS "OpenTickets"
+      FROM fyodor_kartashov.tickets AS t
+      GROUP BY t."CategoryId"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (272ms) [Parameters=[@__now_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM fyodor_kartashov.tickets AS t
+      INNER JOIN fyodor_kartashov.categories AS c ON t."CategoryId" = c."Id"
+      WHERE date_part('epoch', COALESCE((
+          SELECT min(c0."CreatedAt")
+          FROM fyodor_kartashov.comments AS c0
+          INNER JOIN fyodor_kartashov.users AS u ON c0."UserId" = u."Id"
+          WHERE t."Id" = c0."TicketId" AND u."IsEmployee"), @__now_0) - t."CreatedAt") / 60.0 > c."ReactionTimeMinutes"::double precision

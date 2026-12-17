@@ -1,0 +1,14 @@
+                                                  QUERY PLAN                                                   
+---------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1.27..1.29 rows=10 width=34) (actual time=0.098..0.099 rows=10 loops=1)
+   Sort Key: "Id"
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=4
+   ->  Seq Scan on categories c  (cost=0.00..1.10 rows=10 width=34) (actual time=0.010..0.011 rows=10 loops=1)
+         Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=67
+ Planning Time: 1.050 ms
+ Execution Time: 0.217 ms
+(10 rows)
+
